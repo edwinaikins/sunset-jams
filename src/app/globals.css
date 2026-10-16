@@ -946,4 +946,6 @@ a.sponsor-tile:hover, .sponsor-tile:hover { border-color: rgba(255, 198, 10, .5)
 .sponsor-grid { display: flex; flex-wrap: wrap; justify-content: center; }
 .sponsor-grid .sponsor-tile { flex: 0 0 calc(50% - 6px); }
 @media (min-width: 640px) { .sponsor-grid .sponsor-tile { flex-basis: calc(33.333% - 8px); } }
-@media (min-width: 980px) { .sponsor-grid .sponsor-tile { flex-basis: calc(20% - 10px); } }
+@media (min-width: 980px) { .sponsor-grid .sponsor-tile { flex-basis: calc(16.666% - 10px); } }
+/* Tall (story-format) flyer in the save-the-date section: keep it a sensible size */
+.save-section .poster-card { max-width: 440px; width: 100%; justify-self: center; }

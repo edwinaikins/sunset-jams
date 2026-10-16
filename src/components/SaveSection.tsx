@@ -10,7 +10,7 @@ export default function SaveSection({ c }: { c: SiteContent["save"] }) {
           {img && (
             <div className="poster-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img} alt={c.imageAlt} width={1000} height={1501} style={{ height: "auto" }} />
+              <img src={img} alt={c.imageAlt} width={1080} height={1920} style={{ height: "auto" }} />
               <div className="poster-tag">
                 <span>{c.tagSmall}</span>
                 <strong>{c.tagStrong}</strong>

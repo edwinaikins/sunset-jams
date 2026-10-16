@@ -198,8 +198,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     heading: "Where sunset",
     headingScript: "meets the sound.",
     body: "Screenshot the flyer, drop it in your group chat, tag whoever’s coming with you. The venue is set — Mary Villas Event Centre — and the date is locked: Sunday, 6 December, from 1PM till late.",
-    imageUrl: "/cup-poster.jpg",
-    imageAlt: "Sunset Jams — save the date",
+    imageUrl: "/flyers/homecoming-story.jpg",
+    imageAlt: "Sunset Jams Vol. 1 — The Homecoming Edition flyer: Sunday 6th December, Mary Villas Event Centre, Accra",
     tagSmall: "Homecoming edition",
     tagStrong: "JamGrove",
   },
@@ -273,6 +273,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { name: "Billz Official", logoUrl: "/sponsors/billz-official.webp", link: "" },
       { name: "Ascorbic Concepts", logoUrl: "/sponsors/ascorbic-concepts.webp", link: "" },
       { name: "Wild Nite", logoUrl: "/sponsors/wild-nite.webp", link: "" },
+      { name: "XXL", logoUrl: "/sponsors/xxl.webp", link: "" },
     ],
   },
   footer: {
@@ -659,6 +660,8 @@ const VENUE_UPDATES: [string, string, string, string][] = [
   ["details", "body", "We’re locking the exact spot in Accra now — everyone following @sunsetjamsgh will hear it first, well ahead of the 6th.", "Sunset Jams Vol. 1 lands at Mary Villas Event Centre. Follow @sunsetjamsgh for directions, lineup and everything else before the 6th."],
   ["details", "location", "Accra, Ghana", "Mary Villas Event Centre"],
   ["details", "locationHint", "Exact venue to be announced", "Accra, Ghana"],
+  ["save", "imageUrl", "/cup-poster.jpg", "/flyers/homecoming-story.jpg"],
+  ["save", "imageAlt", "Sunset Jams — save the date", "Sunset Jams Vol. 1 — The Homecoming Edition flyer: Sunday 6th December, Mary Villas Event Centre, Accra"],
   ["footer", "intro", "Venue, lineup and everything else lands on these first.", "Lineup, directions and everything else lands on these first."],
 ];
 
@@ -670,6 +673,13 @@ export function applyContentUpdates(c: SiteContent): SiteContent {
   const out = JSON.parse(JSON.stringify(c)) as any;
   for (const [section, key, oldText, newText] of VENUE_UPDATES) {
     if (out[section]?.[key] === oldText) out[section][key] = newText;
+  }
+  // XXL joined the sponsor bar on the October flyer. Add it only while the
+  // partner list is still the original line-up, so admin edits are respected.
+  const partners = out.sponsors?.partners;
+  const ORIGINAL_PARTNERS = "Africa Fitness Honors|Monin|Billz Official|Ascorbic Concepts|Wild Nite";
+  if (Array.isArray(partners) && partners.map((p: any) => p.name).join("|") === ORIGINAL_PARTNERS) {
+    partners.push({ name: "XXL", logoUrl: "/sponsors/xxl.webp", link: "" });
   }
   const walk = (v: any): any =>
     typeof v === "string" ? fixBrand(v) : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;

@@ -274,6 +274,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { name: "Ascorbic Concepts", logoUrl: "/sponsors/ascorbic-concepts.webp", link: "" },
       { name: "Wild Nite", logoUrl: "/sponsors/wild-nite.webp", link: "" },
       { name: "XXL", logoUrl: "/sponsors/xxl.webp", link: "" },
+      { name: "BOSS gh Natural Mineral Water", logoUrl: "/sponsors/boss-gh.webp", link: "" },
     ],
   },
   footer: {
@@ -674,12 +675,18 @@ export function applyContentUpdates(c: SiteContent): SiteContent {
   for (const [section, key, oldText, newText] of VENUE_UPDATES) {
     if (out[section]?.[key] === oldText) out[section][key] = newText;
   }
-  // XXL joined the sponsor bar on the October flyer. Add it only while the
-  // partner list is still the original line-up, so admin edits are respected.
+  // Partners added after launch (XXL from the October flyer, then BOSS gh).
+  // Each is appended only while the saved list still matches an earlier
+  // default line-up exactly, so any partner edits made in the admin are kept.
   const partners = out.sponsors?.partners;
-  const ORIGINAL_PARTNERS = "Africa Fitness Honors|Monin|Billz Official|Ascorbic Concepts|Wild Nite";
-  if (Array.isArray(partners) && partners.map((p: any) => p.name).join("|") === ORIGINAL_PARTNERS) {
-    partners.push({ name: "XXL", logoUrl: "/sponsors/xxl.webp", link: "" });
+  const PARTNER_ADDITIONS: [string, { name: string; logoUrl: string; link: string }][] = [
+    ["Africa Fitness Honors|Monin|Billz Official|Ascorbic Concepts|Wild Nite", { name: "XXL", logoUrl: "/sponsors/xxl.webp", link: "" }],
+    ["Africa Fitness Honors|Monin|Billz Official|Ascorbic Concepts|Wild Nite|XXL", { name: "BOSS gh Natural Mineral Water", logoUrl: "/sponsors/boss-gh.webp", link: "" }],
+  ];
+  if (Array.isArray(partners)) {
+    for (const [lineup, addition] of PARTNER_ADDITIONS) {
+      if (partners.map((p: any) => p.name).join("|") === lineup) partners.push(addition);
+    }
   }
   const walk = (v: any): any =>
     typeof v === "string" ? fixBrand(v) : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;

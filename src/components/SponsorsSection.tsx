@@ -67,7 +67,11 @@ export default function SponsorsSection({ c }: { c: SiteContent["sponsors"] }) {
         {partners.length > 0 && (
           <div className="sponsor-group partners">
             <span className="sponsor-label">{c.partnersLabel}</span>
-            <div className="sponsor-grid">
+            <div
+              className="sponsor-grid"
+              // Desktop columns: one row for up to 6 logos, otherwise two balanced rows (7 -> 4 + 3).
+              style={{ "--cols": partners.length <= 6 ? partners.length : Math.ceil(partners.length / 2) } as React.CSSProperties}
+            >
               {partners.map((s, i) => (
                 <Logo key={i} s={s} size="sm" />
               ))}

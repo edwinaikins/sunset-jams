@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1155"/><stop offset="1" stop-color="#1b0629"/></linearGradient>
+    <pattern id="kente" width="48" height="26" patternUnits="userSpaceOnUse">
+      <rect width="48" height="26" fill="#fcd116"/><rect x="8" width="8" height="26" fill="#006b3f"/><rect x="22" width="4" height="26" fill="#111"/><rect x="30" width="8" height="26" fill="#ce1126"/><rect x="0" y="11" width="48" height="4" fill="#111" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="395" rx="215" ry="62" fill="#141018" stroke="#2c2233" stroke-width="4"/>
+  <path d="M175 380 Q185 215 300 205 Q415 215 425 380 Z" fill="#141018" stroke="#2c2233" stroke-width="4"/>
+  <path d="M178 340 Q300 362 422 340 L425 380 Q300 404 175 380 Z" fill="url(#kente)"/>
+  <ellipse cx="300" cy="212" rx="70" ry="12" fill="#1d1622"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#c9b8d6">Sample design</text>
+</svg>

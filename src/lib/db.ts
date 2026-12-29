@@ -1,4 +1,5 @@
 import { Pool } from "pg";
+import { SHOP_SCHEMA_SQL } from "./shop/schema";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -96,7 +97,7 @@ const SCHEMA_SQL = `
 export async function ensureSchema(): Promise<void> {
   if (!global.__sjSchemaReady) {
     global.__sjSchemaReady = getPool()
-      .query(SCHEMA_SQL)
+      .query(SCHEMA_SQL + SHOP_SCHEMA_SQL)
       .then(() => undefined)
       .catch((err) => {
         global.__sjSchemaReady = undefined;

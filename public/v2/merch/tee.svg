@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1155"/><stop offset="1" stop-color="#1b0629"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f5731a"/></linearGradient>
+    <pattern id="kente" width="40" height="12" patternUnits="userSpaceOnUse">
+      <rect width="40" height="12" fill="#fcd116"/><rect x="10" width="6" height="12" fill="#006b3f"/><rect x="24" width="6" height="12" fill="#ce1126"/><rect x="36" width="4" height="12" fill="#111"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <path d="M190 120 L250 100 Q300 135 350 100 L410 120 L500 190 L455 255 L410 225 L410 500 L190 500 L190 225 L145 255 L100 190 Z" fill="#141018" stroke="#2c2233" stroke-width="4"/>
+  <path d="M250 100 Q300 135 350 100" fill="none" stroke="#2c2233" stroke-width="10"/>
+  <rect x="190" y="470" width="220" height="14" fill="url(#kente)"/>
+  <circle cx="300" cy="265" r="58" fill="url(#sun)"/>
+  <rect x="236" y="268" width="128" height="58" fill="#141018"/>
+  <path d="M244 300 h14 v-22 h10 v22 h12 v-34 h12 v34 h10 v-16 h12 v16 h14 v-26 h10 v26 h12" fill="#2a1630"/>
+  <text x="300" y="352" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#ffd84a" letter-spacing="1">MOTHERLAND</text>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#fff3df" letter-spacing="4">EXPERIENCE · 2027</text>
+  <text x="300" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#c9b8d6">Sample design</text>
+</svg>

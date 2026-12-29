@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 const TABS = [
+  { href: "/admin/v2", label: "Vol. 2 store" },
   { href: "/admin/waitlist", label: "Ticket list" },
   { href: "/admin/rsvps", label: "RSVPs" },
   { href: "/admin/bookings", label: "VIP & Bookings" },
@@ -32,7 +33,7 @@ export default function AdminTopbar() {
       </div>
       <div className="admin-tabs">
         {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className={`admin-tab${pathname === t.href ? " active" : ""}`}>
+          <Link key={t.href} href={t.href} className={`admin-tab${(t.href === "/admin/v2" ? pathname.startsWith(t.href) : pathname === t.href) ? " active" : ""}`}>
             {t.label}
           </Link>
         ))}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 const TABS = [
+  { href: "/admin/waitlist", label: "Ticket list" },
   { href: "/admin/rsvps", label: "RSVPs" },
   { href: "/admin/bookings", label: "VIP & Bookings" },
   { href: "/admin/messages", label: "Messages" },

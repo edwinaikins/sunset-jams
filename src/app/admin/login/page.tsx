@@ -24,7 +24,7 @@ function LoginForm() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Could not log in.");
       }
-      const next = params.get("next") || "/admin/rsvps";
+      const next = params.get("next") || "/admin/waitlist";
       router.push(next);
       router.refresh();
     } catch (err) {

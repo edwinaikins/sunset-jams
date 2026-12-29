@@ -9,6 +9,28 @@ export type TablePackage = { price: string; drinks: string; mixers: string };
 export type Sponsor = { name: string; logoUrl: string; link: string };
 
 export type SiteContent = {
+  teaser: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    tagline: string;
+    month: string;
+    motto: string;
+    intro: string;
+    flyerUrl: string;
+    flyerAlt: string;
+    countdownTo: string;
+    countdownLabel: string;
+    formHeading: string;
+    formIntro: string;
+    buttonLabel: string;
+    success: string;
+    recapHeading: string;
+    recapBody: string;
+    recapLabel: string;
+  };
   meta: { title: string; description: string };
   nav: { brandMark: string; brandName: string; brandSub: string; ctaLabel: string };
   hero: {
@@ -105,6 +127,31 @@ export type SiteContent = {
 };
 
 export const DEFAULT_CONTENT: SiteContent = {
+  teaser: {
+    metaTitle: "The Motherland Experience — Sunset Jams · Ghana Month, March 2027",
+    metaDescription:
+      "Sunset Jams presents The Motherland Experience: Accra comes alive this Ghana Month, March 2027. Where culture meets the sound. Join the list to be first when tickets and merch drop.",
+    eyebrow: "Sunset Jams presents",
+    title: "The Motherland",
+    titleAccent: "Experience",
+    tagline: "Accra comes alive",
+    month: "Ghana Month · March 2027",
+    motto: "Where culture meets the sound",
+    intro:
+      "Vol. 2 is a celebration of home — the rhythm, the cloth, the food and the people. Tickets and merch bundles drop soon, and the list hears first.",
+    flyerUrl: "/flyers/motherland-teaser.jpg",
+    flyerAlt:
+      "Sunset Jams presents The Motherland Experience — Accra Comes Alive — Ghana Month, March 2027 — Where culture meets the sound — Coming soon",
+    countdownTo: "2027-03-01T00:00",
+    countdownLabel: "Until Ghana Month kicks off",
+    formHeading: "Be first when tickets drop",
+    formIntro: "Early Bird tickets and ticket + merch bundles go to this list first. No spam — just the drop.",
+    buttonLabel: "Notify me",
+    success: "You’re on the list! We’ll message you the moment tickets drop.",
+    recapHeading: "Missed Vol. 1?",
+    recapBody: "The Homecoming took over Mary Villas Event Centre on 6 December 2026. See the flyers, the partners and the story.",
+    recapLabel: "Relive The Homecoming",
+  },
   meta: {
     title: "Sunset Jams Vol. 1 — The Homecoming",
     description:
@@ -313,6 +360,33 @@ const u = (key: string, label: string, hint?: string): TextField => ({ key, labe
 const im = (key: string, label: string): TextField => ({ key, label, kind: "image", hint: IMAGE_HINT });
 
 export const SECTIONS: SectionSpec[] = [
+  {
+    key: "teaser",
+    title: "Homepage — The Motherland Experience (Vol. 2 teaser)",
+    description: "The Coming Soon homepage: wording, flyer, countdown and the ticket-drop sign-up form.",
+    fields: [
+      t("metaTitle", "Browser tab / Google title"),
+      ta("metaDescription", "Google / link-preview description"),
+      t("eyebrow", "Small line above the title"),
+      t("title", "Title"),
+      t("titleAccent", "Title (highlighted word)"),
+      t("tagline", "Tagline"),
+      t("month", "Month line"),
+      t("motto", "Motto"),
+      ta("intro", "Intro"),
+      im("flyerUrl", "Flyer"),
+      t("flyerAlt", "Flyer description (for screen readers)"),
+      t("countdownTo", "Countdown to", "Date and time in Accra time, like 2027-03-14T14:00. Leave empty to hide the countdown."),
+      t("countdownLabel", "Countdown caption"),
+      t("formHeading", "Sign-up heading"),
+      ta("formIntro", "Sign-up intro"),
+      t("buttonLabel", "Sign-up button"),
+      ta("success", "Message after signing up"),
+      t("recapHeading", "Vol. 1 card heading"),
+      ta("recapBody", "Vol. 1 card text"),
+      t("recapLabel", "Vol. 1 card button"),
+    ],
+  },
   {
     key: "meta",
     title: "Search & sharing",

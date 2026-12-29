@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sunset Jams Vol. 1 — The Homecoming",
-  description:
-    "Sunset Jams Vol. 1: The Homecoming — JamGrove Entertainment's all-new open-air experience. Sunday, 6 December 2026, 1:00 PM till late, Mary Villas Event Centre, Accra. RSVP free.",
+  metadataBase: new URL("https://www.sunsetjams.org"),
+  title: "Sunset Jams — JamGrove Entertainment",
+  description: "Sunset Jams by JamGrove Entertainment. Vol. 2: The Motherland Experience — Ghana Month, March 2027, Accra.",
   icons: { icon: "/logo.png" },
 };
 

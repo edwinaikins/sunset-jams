@@ -149,7 +149,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     buttonLabel: "Notify me",
     success: "You’re on the list! We’ll message you the moment tickets drop.",
     recapHeading: "Missed Vol. 1?",
-    recapBody: "The Homecoming took over Mary Villas Event Centre on 6 December 2026. See the flyers, the partners and the story.",
+    recapBody: "The Homecoming took over Mary Villas Event Centre on 6 December 2026. Watch the videos and see the photos.",
     recapLabel: "Relive The Homecoming",
   },
   meta: {
@@ -736,6 +736,7 @@ const VENUE_UPDATES: [string, string, string, string][] = [
   ["details", "location", "Accra, Ghana", "Mary Villas Event Centre"],
   ["details", "locationHint", "Exact venue to be announced", "Accra, Ghana"],
   ["save", "imageUrl", "/cup-poster.jpg", "/flyers/homecoming-story.jpg"],
+  ["teaser", "recapBody", "The Homecoming took over Mary Villas Event Centre on 6 December 2026. See the flyers, the partners and the story.", "The Homecoming took over Mary Villas Event Centre on 6 December 2026. Watch the videos and see the photos."],
   ["save", "imageAlt", "Sunset Jams — save the date", "Sunset Jams Vol. 1 — The Homecoming Edition flyer: Sunday 6th December, Mary Villas Event Centre, Accra"],
   ["footer", "intro", "Venue, lineup and everything else lands on these first.", "Lineup, directions and everything else lands on these first."],
 ];

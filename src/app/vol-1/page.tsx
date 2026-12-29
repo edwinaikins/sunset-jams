@@ -5,6 +5,9 @@ import SaveSection from "@/components/SaveSection";
 import SponsorsSection from "@/components/SponsorsSection";
 import SiteFooter from "@/components/SiteFooter";
 import { getSiteContent } from "@/lib/content-store";
+import VideoReel from "@/components/recap/VideoReel";
+import PhotoGallery from "@/components/recap/PhotoGallery";
+import { RECAP_ALL_PHOTOS_COUNT, RECAP_ALL_PHOTOS_URL, RECAP_PHOTOS, RECAP_VIDEOS } from "@/lib/vol1-media";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +40,39 @@ export default async function VolOnePage() {
           partners who made it happen.
         </p>
       </header>
+      <nav className="recap-jump" aria-label="On this page">
+        <a href="#videos">Watch the videos</a>
+        <a href="#photos">See the photos</a>
+      </nav>
       <main>
+        <section className="recap-media" id="videos">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">The videos</span>
+                <h2>
+                  Press play on <span className="script">the Homecoming.</span>
+                </h2>
+              </div>
+              <p>Three clips from the night. They start in seconds, even on mobile data.</p>
+            </div>
+            <VideoReel videos={RECAP_VIDEOS} />
+          </div>
+        </section>
+        <section className="recap-media" id="photos">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">The photos</span>
+                <h2>
+                  Faces of <span className="script">the Homecoming.</span>
+                </h2>
+              </div>
+              <p>Highlights from the photographer’s set. Tap any photo to view it full screen.</p>
+            </div>
+            <PhotoGallery photos={RECAP_PHOTOS} allUrl={RECAP_ALL_PHOTOS_URL} allCount={RECAP_ALL_PHOTOS_COUNT} />
+          </div>
+        </section>
         <AboutSection c={c.about} />
         <SaveSection c={c.save} />
         <SponsorsSection c={c.sponsors} />
